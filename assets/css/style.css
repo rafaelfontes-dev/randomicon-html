@@ -523,10 +523,6 @@ main {
 /*___________________________________________________________________________*/
 /* -------------- 5) SECRETSANTA */
 
-#secretsanta-decrypt-container textarea {
-    
-}
-
 #secretsanta-decrypt-text-cipher {
     field-sizing: content;
     min-height: 4rem;
