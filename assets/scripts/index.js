@@ -1,10 +1,23 @@
 // funcionalidades dos botões do cabeçalho
-import "./modules/navigation.js";
+import { navigationScript }     from "./modules/navigation.js";
 
 // funcionalidades das "telas" de funcionalidades
-import "./modules/randgen.js";
-import "./modules/shuffler.js";
-import "./modules/funnyname.js";
+import { randgenScript }        from "./modules/randgen.js";
+import { shufflerScript }       from "./modules/shuffler.js";
+import { funnynameScript }      from "./modules/funnyname.js";
+import { passgenScript }        from "./modules/passgen.js";
+import { secretsantaScript }    from "./modules/secretsanta.js";
 
-// Exibe o primeiro div de funcionalidade por padrão ao carregar a página
-document.getElementsByClassName("functionality-div").item(0).style.display = "flex";
+navigationScript.init();
+
+//  === FUNCIONALIDADES
+
+randgenScript.init();
+
+shufflerScript.init();
+
+funnynameScript.init();
+
+passgenScript.init();
+
+secretsantaScript.init();

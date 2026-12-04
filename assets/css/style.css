@@ -1,3 +1,4 @@
+/*___________________________________________________________________________*/
 /* ===== Corpo ===== */
 
 :root {
@@ -15,7 +16,7 @@ input[type="number"]::-webkit-outer-spin-button {
     opacity: 1;
 }
 
-
+/*___________________________________________________________________________*/
 /* ===== Cabeçalho ===== */
 
 header {
@@ -40,16 +41,17 @@ header h1 {
     margin: 0;
 }
 
-header p {
+header span {
     color: antiquewhite;
     margin-top: 8px;
 }
 
-#navbar-buttons-div {
+#navbar-buttons {
     display: flex;
     gap: 16px;
 }
 
+/*___________________________________________________________________________*/
 /* ===== 'Miolo' da página ===== */
 
 main {
@@ -60,7 +62,125 @@ main {
     gap: 12px;
 }
 
-.functionality-div {
+/*___________________________________________________________________________*/
+/* >>>>>>> CLASSES PADRÕES DE ESTILIZAÇÃO PARA USO GERAL */
+
+.default-centered-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.default-input-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.default-input-container input,
+.default-input-container textarea {
+    border-radius: 4px;
+    text-align: center;
+    align-content: center;
+}
+
+.default-checkbox-container {
+    margin-top: 16px;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+.default-checkbox-container input {
+    margin: 1px 0 0 1px;
+}
+
+.default-result-container {
+    color: gold;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 16px 12px;
+}
+
+.default-result-container h3 {
+    text-align: center;
+}
+
+.default-flex-row {
+    display: flex;
+    flex-direction: row;
+}
+
+.default-flex-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.default-button,
+.navbar-button {
+    background-color: white;
+    color: chocolate;
+
+    font-size: 1rem;
+
+    margin-top: 12px;
+    padding: 4px 16px;
+
+    border-radius: 8px;
+    transition: opacity 200ms ease-in-out;
+}
+
+.default-button:disabled {
+    cursor: not-allowed;
+    opacity: 70%;
+}
+
+.navbar-button {
+    transition: scale 200ms ease-in-out;
+}
+
+.navbar-button:hover {
+    scale: 110%;
+}
+
+.button-clear {
+    color: red;
+    font-weight: bold;
+}
+
+.value-list
+{
+    background-color: antiquewhite;
+    color: chocolate;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: left;
+
+    margin-top: -8px;
+    padding: 16px;
+
+    border-radius: 8px;
+    border-style: groove;
+
+    height: 180px;
+    width: 200px;
+
+    overflow-y: scroll;
+}
+
+/*___________________________________________________________________________*/
+/* >>>>>>> ELEMENTOS BASE DAS FUNCIONALIDADES */
+
+.functionality-section {
     background-color: chocolate;
     color: gold;
 
@@ -85,34 +205,78 @@ main {
     overflow-y: auto;
 }
 
-.functionality-div h2 {
+.functionality-section h2 {
     margin: 8px 0;
 }
 
-#randgen-below-title-div {
+.functionality-dynamic-subsection {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.functionality-mode-bar {
+    padding: 8px 0;
+
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+
+    font-size: 1.15rem;
+}
+
+.functionality-mode-bar input,
+.functionality-mode-bar label {
+    margin: 0;
+}
+
+.functionality-mode-choice-container {
+    display: flex;
+    gap: 8px;
+}
+
+/*___________________________________________________________________________*/
+/* >>>>>>> ELEMENTOS INSERIDOS DINAMICAMENTE */
+
+.shuffled-entry {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+
+    margin-bottom: 8px;
+    
+    gap: 8px;
+}
+
+.shuffled-entry button {
+    background-color: chocolate;
+    color: yellow;
+    
+    border-radius: 4px;
+}
+
+.shuffled-entry input {
+    border-radius: 4px;
+
+    width: 100%;
+}
+
+/*___________________________________________________________________________*/
+/* -------------- 1) RANDGEN */
+
+#randgen-below-title-container {
     display: flex;
     align-items: center;
     gap: 32px;
 }
 
-.default-result-box-div {
-    color: gold;
-
-    display: flex;
-    flex-direction: column;
-
-    padding: 16px 12px;
-}
-
-.default-result-box-div h3 {
-    text-align: center;
-}
 
 #randgen-result-div h3 {
     margin-top: 0;
 }
 
-#randgen-result-value-box {
+.default-result-box {
     background-color: white;
     color: chocolate;
 
@@ -161,6 +325,10 @@ main {
     width: 100%;
 }
 
+.randgen-input-area-checkbox input {
+    margin: 1px 0 0 0;
+}
+
 .randgen-input-area-number input {
     color: chocolate;
 
@@ -172,25 +340,6 @@ main {
 
     text-align: center;
     width: 100px;
-}
-
-.default-button,
-.navbar-button {
-    background-color: white;
-    color: chocolate;
-
-    font-size: 1rem;
-
-    margin-top: 12px;
-    padding: 4px 16px;
-
-    border-radius: 8px;
-
-    transition: scale 200ms ease-in-out;
-}
-
-.navbar-button:hover {
-    scale: 110%;
 }
 
 #randgen-history-area {
@@ -259,7 +408,10 @@ main {
     width: 40px;
 }
 
-#shuffler-below-title-div {
+/*___________________________________________________________________________*/
+/* -------------- 2) SHUFFLER */
+
+#shuffler-below-title-container {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
@@ -278,82 +430,21 @@ main {
     width: 100%;
 }
 
-#randgen-button-clearhist,
-#shuffler-button-clear,
-#shuffler-button-clear-shuffle,
-#funnyname-button-clear {
-    color: red;
-    font-weight: bold;
-}
-
-#shuffler-value-list,
-#shuffler-shuffled-value-list,
-#funnyname-rare-value-found-list
-{
-    background-color: antiquewhite;
-    color: chocolate;
-
-    display: flex;
-    flex-direction: column;
-    justify-content: left;
-
-    margin-top: -8px;
-    padding: 16px;
-
-    border-radius: 8px;
-    border-style: groove;
-
-    height: 180px;
-    width: 200px;
-
-    overflow-y: scroll;
-}
-
 #shuffler-shuffled-value-list li {
     margin-left: 16px;
     padding-bottom: 4px;
 }
 
-.shuffler-value-line {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
+/*___________________________________________________________________________*/
+/* -------------- 3) FUNNYNAME */
 
-    margin-bottom: 8px;
-    
-    gap: 8px;
-}
-
-.shuffler-value-line button {
-    background-color: chocolate;
-    color: yellow;
-    
-    border-radius: 4px;
-}
-
-.shuffler-value-line input {
-    border-radius: 4px;
-
-    width: 100%;
-}
-
-.shuffler-config-div {
-    margin-top: 16px;
-
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
-    gap: 12px;
-}
-
-#funnyname-below-title-div {
+#funnyname-below-title-container {
     display: flex;
     gap: 32px;
     align-items: center;
 }
 
-#funnyname-result-box-div {
+#funnyname-result-container {
     display: flex;
     align-items: center;
 }
@@ -373,9 +464,7 @@ main {
     width: 300px;
 }
 
-#funnyname-rare-value-message,
-#funnyname-rare-value-counter,
-#funnyname-rare-value-found-div {
+.hidden-default {
     visibility: hidden;
 }
 
@@ -392,11 +481,136 @@ main {
     text-align: center;
 }
 
+/*___________________________________________________________________________*/
+/* -------------- 4) PASSGEN */
+
+#passgen-warning-container {
+    background-color:brown;
+    border-radius: 8px;   
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    margin: 0 12px;
+    padding: 12px 12px;
+    
+    text-align: center;
+    
+    width: 25%;
+}
+
+#passgen-multiple-result-container {
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
+
+    overflow-x: auto;
+}
+
+.passgen-result-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 0px 16px;
+
+    align-self: flex-start;
+
+    gap: 20px;
+}
+
+/*___________________________________________________________________________*/
+/* -------------- 5) SECRETSANTA */
+
+#secretsanta-decrypt-container textarea {
+    
+}
+
+#secretsanta-decrypt-text-cipher {
+    field-sizing: content;
+    min-height: 4rem;
+    width: 200px;
+
+    text-align: center;
+}
+
+#secretsanta-decrypt-container {
+    margin-top: 24px;
+    gap: 12px;
+}
+
+#secretsanta-decrypt-text-output {
+   transition: all 200ms ease-in-out; 
+}
+
+#secretsanta-name-lists-container {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: start;
+    justify-content: center;
+    text-align: center;
+
+    gap: 12px; 
+
+    overflow-x: auto;
+}
+
+#secretsanta-password-container {
+    align-self: center;
+}
+
+#secretsanta-to-shuffle-list {
+    display: list-item;
+}
+
+.secretsanta-shuffled-entry {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.secretsanta-shuffled-entry-participant {
+    background-color: white;
+
+    border: 1px solid burlywood;
+    border-radius: 4px;
+
+    padding: 1px 4px;
+}
+
+.secretsanta-shuffled-entry-arrow {
+    padding: 0 4px;
+}
+
+.secretsanta-shuffled-entry-secretname {
+    background-color: white;
+    color:red;
+
+    border: 1px solid burlywood;
+    border-radius: 4px;
+
+    padding: 1px 4px;
+
+    transition: scale 500ms ease-in-out;
+}
+
+.secretsanta-shuffled-entry-secretname:hover {
+    font-weight: bold;
+    border-style: double;
+    background-color: chocolate;
+    color: gainsboro;
+}
+
+/*___________________________________________________________________________*/
 /* ===== Rodapé ===== */
 
 footer {
     background-color: sienna;
     color: aliceblue;
+
+    padding: 16px;
     
     border: 2px;
     border-style: dotted;
@@ -406,9 +620,15 @@ footer {
     font-size: 16px;
 
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     align-items: center;
-    gap: 12px;
+
+    overflow-x: auto;
+}
+
+footer span {
+    text-align: center;
 }
 
 footer a {
