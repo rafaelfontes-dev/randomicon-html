@@ -1,4 +1,5 @@
 import { getRandomIntArray } from "../lib/randomic.js";
+import { createInteractiveListItem, getInteractiveListValues } from "../lib/dynelems.js";
 
 const   interactiveListElement =
             document.getElementById( "shuffler-value-list" ),
@@ -6,16 +7,6 @@ const   interactiveListElement =
             document.getElementById( "shuffler-shuffled-value-list" ),
         shufflerCheckboxDrawOneAtATime =
             document.getElementById( "shuffler-one-at-a-time" );
-
-// este template abriga os itens interativos inseridos pelo usuário na lista HTML dinâmica
-// de valores que serão sorteados
-
-const shuffleItemHTMLTemplate = `
-    <div class="shuffler-value-line">
-        <button class="suffler-button-item-remover">X</button>
-        <input type="text" class="suffler-item-text-content">
-    </div>
-`;
 
 const   shuffledValuesArray = [];
 
@@ -39,7 +30,7 @@ function shuffleOneAtATime() {
     return shufflerCheckboxDrawOneAtATime.checked;
 }
 
-function initListShufflerEventListeners() {
+function initEventListeners() {
 
     interactiveListElement.addEventListener( "change", (event) => {
 
@@ -57,19 +48,7 @@ function initListShufflerEventListeners() {
 
     document.getElementById("shuffler-button-add-item").addEventListener( "click", () => {
         
-        const newListItem = document.createElement("div");
-        newListItem.innerHTML = shuffleItemHTMLTemplate;
-
-        newListItem.getElementsByClassName("suffler-button-item-remover").item(0)
-        .addEventListener( "click", ( event ) => {
-
-            // se este botão for pressionado, deleta o elemento inteiro da lista interativa
-
-            const parentDiv = event.currentTarget.parentElement;
-
-            if( parentDiv ) { parentDiv.remove(); }
-
-        } );
+        const newListItem = createInteractiveListItem();
 
         newListItem.getElementsByClassName("suffler-item-text-content").item(0)
         .addEventListener( "change", ( event ) => {
@@ -105,8 +84,7 @@ function initListShufflerEventListeners() {
 
         }
 
-        const shuffledListElement = interactiveListElement.getElementsByClassName(
-            "suffler-item-text-content");
+        const listItemElements = getInteractiveListValues( interactiveListElement );
 
         const addValueToShuffledList = ( indexFromShuffledArray ) => {
             
@@ -115,29 +93,27 @@ function initListShufflerEventListeners() {
             // aleatória que os elementos da lista sorteada terá
 
             const newListItem = document.createElement("li");
-            let listValue = shuffledListElement.item(
-                rndListIndexOrder[ indexFromShuffledArray ]
+            const listValue = listItemElements.at(
+                rndListIndexOrder.at( indexFromShuffledArray )
             );
-            newListItem.textContent = listValue.value;
+            newListItem.textContent = listValue;
 
-            shuffledValuesArray.push( listValue.value );
+            shuffledValuesArray.push( listValue );
         
             shufflerShuffledListElement.appendChild( newListItem );
         };
 
-        if( shuffledListElement.length > 0 ) {
+        if( listItemElements.length > 0 ) {
 
             if( shuffleOneAtATime() ) {
 
                 if( rndListIndexOrder.length < 1 ) {
 
-                    rndListIndexOrder = getRandomIntArray(
-                        0, shuffledListElement.length - 1
-                    );
+                    rndListIndexOrder = getRandomIntArray(0, listItemElements.length - 1);
 
                 }
 
-                if( currentRndItemIndex < shuffledListElement.length ) {
+                if( currentRndItemIndex < listItemElements.length ) {
                     
                     addValueToShuffledList( currentRndItemIndex );
 
@@ -148,11 +124,9 @@ function initListShufflerEventListeners() {
 
                 shufflerShuffledListElement.innerHTML = "";
 
-                rndListIndexOrder = getRandomIntArray(
-                    0, shuffledListElement.length - 1
-                );
+                rndListIndexOrder = getRandomIntArray(0, listItemElements.length - 1);
 
-                for( let i = 0; i < shuffledListElement.length; i++ ) {
+                for( let i = 0; i < listItemElements.length; i++ ) {
                     addValueToShuffledList( i );
                 }
 
@@ -171,4 +145,6 @@ function initListShufflerEventListeners() {
 
 }
 
-initListShufflerEventListeners();
+export const shufflerScript = {
+    init : initEventListeners,
+};

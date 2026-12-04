@@ -1,6 +1,8 @@
 import { getRandomInt } from "../lib/randomic.js";
+import { range } from "../lib/utils.js"
 
 const drawnNumbers = [];
+let availableNumbers = [];
 
 const
     resultElement = document.getElementById(
@@ -29,10 +31,18 @@ const
 
 let clearHistoryFlag = false;
 
-function canDrawsRepeatNumbers() {
+function canDrawRepeatedNumbers() { return valueRepeatCheckElement.checked; }
 
-    return valueRepeatCheckElement.checked;
+function getMinValueInputForDraw() { return parseInt( minValueElement.value ); }
 
+function getMaxValueInputForDraw() { return parseInt( maxValueElement.value ); }
+
+function fillAvailableNumbersWithinRange() {
+
+    let min = getMinValueInputForDraw(),
+        max = getMaxValueInputForDraw();
+
+    availableNumbers = range( min, max );
 }
 
 function clearHistoryValues() {
@@ -41,56 +51,38 @@ function clearHistoryValues() {
     drawnNumbers.length = 0;
 
     clearHistoryFlag = false;
+
+    fillAvailableNumbersWithinRange();
+
 }
-
-// adquire um array de números que vai de N a M (ex. range(1,3) = [1, 2, 3])
-const range = (start, end) => 
-    Array.from( { length: end - start + 1 }, (_, i) => start + i );
-
-function getMinValueInputForDraw() { return parseInt( minValueElement.value ); }
-
-function getMaxValueInputForDraw() { return parseInt( maxValueElement.value ); }
 
 // ===== Randomic functions
 
 function drawAndShowRandomNumber() {
     
-    if( clearHistoryFlag ){
+    if( clearHistoryFlag ){ clearHistoryValues(); }
 
-        clearHistoryValues();
+    if( drawnNumbers.length == 0 ) {
 
+        // se a lista de números sorteados está vazia, garante-se a lista
+        // completa de números disponíveis para se adquirir no sorteio
+
+        fillAvailableNumbersWithinRange();
     }
 
-    let minValue = getMinValueInputForDraw();
-    let maxValue = getMaxValueInputForDraw();
+    let rndIndex = getRandomInt( 0, availableNumbers.length - 1 );
+    let rnd = availableNumbers.at( rndIndex );
 
-    if( minValue > maxValue ){
+    if( availableNumbers.length > 0 ) {     
 
-        let aux = maxValue;
-        maxValue = minValue;
-        minValue = aux;
+        if( !canDrawRepeatedNumbers() ){
 
-    }
+            // remove o número sorteado da lista de valores
+            // disponíveis se não for permitido repetição
 
-    let rnd;
-    const minMaxRange = range( minValue, maxValue );
+            availableNumbers.splice( rndIndex, 1 );
+        }
 
-    do {
-
-        rnd = getRandomInt( minValue, maxValue );
-
-    } while(
-        !canDrawsRepeatNumbers() &&
-        drawnNumbers.includes( rnd ) &&
-        ( drawnNumbers.length < minMaxRange.length )
-    );
-
-    let gotRandomNumber =
-        !( !canDrawsRepeatNumbers() &&
-        drawnNumbers.length >= minMaxRange.length );
-
-    if( gotRandomNumber ) {
-        
         drawnNumbers.push( rnd );
         resultElement.textContent = rnd;
 
@@ -107,12 +99,11 @@ function drawAndShowRandomNumber() {
 
         valueHistoryListElement.textContent +=
         ( resultElement.textContent + numSeparator + ( useSpaceSeparator ? " " : "" ) );
-    
     }
 
 }
 
-function initRandgenEventListeners() {
+function initEventListeners() {
 
     valueRepeatCheckElement.addEventListener( "change", (event) => {
 
@@ -122,6 +113,8 @@ function initRandgenEventListeners() {
         if( !event.target.checked ){
             clearHistoryFlag = true;
         }
+
+        fillAvailableNumbersWithinRange();
     } );
 
     minValueElement.addEventListener( "change", (event) => {
@@ -129,7 +122,9 @@ function initRandgenEventListeners() {
         // qualquer mudança de valor deste campo limpa o histórico, caso esteja marcado
         // que ele não permita repetição
 
-        if( !canDrawsRepeatNumbers ){
+        fillAvailableNumbersWithinRange();
+
+        if( !canDrawRepeatedNumbers() ){
             clearHistoryFlag = true;
         }
     } );
@@ -139,7 +134,9 @@ function initRandgenEventListeners() {
         // qualquer mudança de valor deste campo limpa o histórico, caso esteja marcado
         // que ele não permita repetição
 
-        if( !canDrawsRepeatNumbers() ){
+        fillAvailableNumbersWithinRange();
+
+        if( !canDrawRepeatedNumbers() ){
             clearHistoryFlag = true;
         }
     } );
@@ -167,19 +164,13 @@ function initRandgenEventListeners() {
         let minValue = getMinValueInputForDraw();
         let maxValue = getMaxValueInputForDraw();
 
-        if( minValue > maxValue ){
-            let aux = maxValue;
-            maxValue = minValue;
-            minValue = aux;
-        }
+        const valueRange = Math.abs( maxValue - minValue ) + 1;
 
-        const minMaxRange = range( minValue, maxValue );
-
-        if( !canDrawsRepeatNumbers() && ( drawnNumbers.length >= minMaxRange.length ) ){
+        if( !canDrawRepeatedNumbers() && ( drawnNumbers.length >= valueRange ) ){
             clearHistoryValues();
         }
 
-        for( let i = 0; i < minMaxRange.length; i++ ){
+        for( let i = 0; i < valueRange; i++ ){
             drawAndShowRandomNumber();
         }
 
@@ -187,4 +178,6 @@ function initRandgenEventListeners() {
 
 }
 
-initRandgenEventListeners();
+export const randgenScript = {
+    init : initEventListeners,
+}

@@ -1,4 +1,4 @@
-import { getRandomInt , getRandomBool } from "../lib/randomic.js";
+import { getRandomBool, getRandomValueOfArray } from "../lib/randomic.js";
 
 const maleGenderBotanicalNames = [
 
@@ -33,13 +33,12 @@ const femaleGenderBotanicalNames = [
 
 const genderNeutralAdjectivesList = [
 
-    // Emoção, comportamento, feitos...
     "Sorridente", "Feliz", "Radical", "Pontual", "Genial", "Imprudente",
     "Prudente", "Gentil", "Hesitante", "Impecável", "Sociável", "Contente",
     "Elegante", "Otimista", "Experiente", "Saudável", "Peralta", "Improvável",
     "Confiável", "Falante", "Realista", "Inteligente", "Amigável", "Paciente",
     "Irritante", "Zen", "Sentimental", "Ajudante", "Alarmante", "Familiar",
-    "Pacifista", "Vigilante", "Feroz", "Voraz", "Insistente", "Insolente",
+    "Pacifista", "Vigilante", "Feroz", "Voraz", "Insistente", "Insolente", "Difícil",
     "Consciente", "Petulante", "Carente", "Nerd", "Chique", "Forte", "Instável",
     "Impertinente", "Rebelde", "Admissível", "Territorialista", "Sustentável",
     "Inconveniente", "Agradável", "Exemplar", "Imparável", "Inevitável", "Liberal",
@@ -47,7 +46,7 @@ const genderNeutralAdjectivesList = [
     "Detestável", "Prodígio", "Bebê", "Temperamental", "Golpista", "Benevolente",
     "Uivante", "Ultrajante", "Brutal", "Calculista", "Altruísta", "Implicante",
     "Aniversariante", "Sênior", "Devagar", "Livre", "Responsável", "Dançante",
-    "Independente", "Nobre", "Horripilante", "Farsante",
+    "Independente", "Nobre", "Horripilante", "Farsante", "Afável", "Inconsistente",
     
     "Paraquedista", "Artista", "Comentarista", "Maratonista", "Violinista",
     "Malabarista", "Barista", "Jornalista", "Documentarista", "Espadachim",
@@ -117,7 +116,8 @@ const genderPendingAdjectivesList = [
     "Queridinh", "Distraíd", "Privilegiad", "Mafios", "Participativ", "Descontrolad",
     "Ultrapassad", "Carismátic", "Dign", "Adversári", "Caprichos", "Incomodad",
     "Incompreendid", "Competitiv", "Companheir", "Censurad", "Imprópri", "Veteran",
-    "Extrem", "Esgotad", "Domesticad",
+    "Extrem", "Esgotad", "Domesticad", "Famos", "Épic", "Novat", "Complicad",
+    "Empenhad",
 
     "Arquitet", "Futebolístic", "Advogad", "Polític", "Pirotécnic",
     "Metalúrgic", "Fazendeir", "Jardineir", "Jurídic", "Aposentad",
@@ -127,7 +127,7 @@ const genderPendingAdjectivesList = [
     "Brilhos", "Tostad", "Gigantesc", "Achatad", "Colorid", "Cinzent",
     "Luminos", "Rosad", "Pratead", "Long", "Bronzead", "Microscópic",
     "Estampad", "Holográfic", "Camuflad", "Volumos", "Espaços", "Fechad",
-    "Azulad", "Quadrad",
+    "Azulad", "Quadrad", "Felpud",
 
     "Cheiros", "Ácid", "Perfumad", "Mentolad", "Temperad", "Descafeinad",
     "Suculent", "Azed", "Salgad", "Frit", "Cítric", "Ardid", "Gelad",
@@ -151,14 +151,14 @@ const genderPendingAdjectivesList = [
     "Industrializad", "Geométric", "Quilométric", "Esotéric", "Psiquíc",
     "Gratuit", "Tardi", "Plasmátic", "Dracônic", "Anfíbi", "Arenos", "Rítmic",
     "Quântic", "Literári", "Históric", "Baratead", "Forjad", "Proibid",
-    "Absolut", "Jurássic", "Cáustic", "Atômic", "Virulent", "Sombri",
+    "Absolut", "Jurássic", "Cáustic", "Atômic", "Virulent", "Sombri", "Ditos",
     "Defensiv", "Corrosiv", "Explícit", "Catastrófic", "Paralel", "Suprem",
     "Mitológic", "Mític", "Arbitrári", "Euclidian", "Galvânic", "Exótic",
     "Polid", "Parcelad", "Bombástic", "Fretad", "Radioativ", "Espinhent",
     "Terapêutic", "Fraudulent", "Biônic", "Rebaixad", "Bélic", "Fluídic",
     "Energétic", "Obscur", "Trevos", "Desnecessári", "Licenciad", "Contagios",
     "Descarrilhad", "Folclóric", "Trincad", "Rastread", "Oníric", "Cremos",
-    "Encanad", "Natalin",
+    "Encanad", "Natalin", "Blindad", "Estacionad", "Nebulos", "Afiad",
 
 ];
 
@@ -218,27 +218,27 @@ function getRandomBotanicalFunnyName() {
         rndAdjectiveArray = genderPendingAdjectivesList;
     };
 
-    let rndNameIndex = getRandomInt( 0, rndNameArray.length - 1 );
-    let rndAdjectiveIndex = getRandomInt( 0, rndAdjectiveArray.length - 1 );
-
     result =
-        rndNameArray[ rndNameIndex ] + " " +
-        rndAdjectiveArray[ rndAdjectiveIndex ] +
+        getRandomValueOfArray( rndNameArray ) + " " +
+        getRandomValueOfArray( rndAdjectiveArray ) +
         ( isAdjGenderNeutral? "" : ( rndNameGender === "M" ? "o" : "a" ) );
 
     return result;
 
 }
 
-function initFunnyNameEventListeners() {
+function initButtons() {
+
+    const drawButton    = document.getElementById("funnyname-button-draw");
+    const clearButton   = document.getElementById("funnyname-button-clear");
 
     const textBoxElement            = document.getElementById("funnyname-result-value");
     const rareNameMessageElement    = document.getElementById("funnyname-rare-value-message");
 
-    document.getElementById("funnyname-button-draw").addEventListener( "click", () => {
+    drawButton.addEventListener( "click", () => {
         
         let funnyName = getRandomBotanicalFunnyName();
-        let isNameRare = rareNamesList.includes( funnyName );
+        let gotRareName = rareNamesList.includes( funnyName );
 
         drawnNamesCount++;
         //nameCounterElement.textContent =
@@ -247,12 +247,12 @@ function initFunnyNameEventListeners() {
         textBoxElement.textContent = funnyName;
 
         textBoxElement.style.fontWeight =
-        ( isNameRare ? "bold" : "normal" );
+        ( gotRareName ? "bold" : "normal" );
 
         rareNameMessageElement.style.visibility =
-        ( isNameRare ? "visible" : "hidden" );
+        ( gotRareName ? "visible" : "hidden" );
 
-        if( isNameRare ){
+        if( gotRareName ){
 
             if( !drawnRareNames.includes( funnyName ) ){
 
@@ -296,10 +296,15 @@ function initFunnyNameEventListeners() {
 
     } );
 
-    document.getElementById("funnyname-button-clear").addEventListener( "click", () => {
+    clearButton.addEventListener( "click", () => {
         textBoxElement.textContent = "--";
     } );
-
 }
 
-initFunnyNameEventListeners();
+function initEventListeners() {
+    initButtons();
+}
+
+export const funnynameScript = {
+    init : initEventListeners,
+}

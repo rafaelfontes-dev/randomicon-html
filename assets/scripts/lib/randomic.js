@@ -1,3 +1,5 @@
+import { range } from "./utils.js"
+
 export function getRandomInt( min, max ) {
 
     // nota: resultado inclui tanto o número mínimo como o máximo!
@@ -39,19 +41,24 @@ export function getRandomIntArray( min, max ) {
         let aux = max; max = min; min = aux;
     }
 
+    const availableValues = range( min, max );
+    const rangeSize = availableValues.length; // Math.abs( max - min + 1 );
+
     const array = [];
-    const arraySize = Math.abs( max - min + 1 );
     let rnd = 0;
 
-    for( let i = 0; i < arraySize; i++ ) {
+    for( let i = 0; i < rangeSize; i++ ) {
         
-        do {
-            rnd = getRandomInt( min, max );
-        } while( array.includes( rnd ) );
+        rnd = getRandomInt( 0, availableValues.length - 1 );
+        array.push( availableValues.at(rnd) );
+        availableValues.splice( rnd, 1 );
 
-        array.push( rnd );
     }
 
     return array;
 
+}
+
+export function getRandomValueOfArray( array ) {
+    return array.at( getRandomInt( 0, array.length - 1 ) );
 }
